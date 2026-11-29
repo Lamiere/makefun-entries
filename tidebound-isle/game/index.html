@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tidebound Isle: a floating voxel sandbox where a rising void tide eats the island's rim and every falling tide washes up sunstones.">
+<title>Tidebound Isle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" aria-label="Tidebound Isle: a floating voxel island where a glowing tide eats the rim and washes up sunstones"></canvas>
+  <span id="shot-ready" hidden></span>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="sunstones" aria-live="polite">
+        <span class="sun-icon" aria-hidden="true"></span>
+        <span id="sun-count">0</span><span class="of">/ 8</span>
+        <span class="sun-label">sunstones</span>
+      </div>
+      <div class="hearts" id="hearts" aria-label="lives"></div>
+      <div class="tide-panel">
+        <div class="tide-row">
+          <span class="tide-name">TIDE</span>
+          <span id="tide-timer">0:00</span>
+        </div>
+        <div class="tide-bar"><div class="tide-fill" id="tide-fill"></div></div>
+        <div id="tide-status" class="tide-status calm">LOW TIDE &middot; THE RIM IS SAFE</div>
+      </div>
+    </div>
+    <div id="crosshair" aria-hidden="true"><i></i><i></i></div>
+    <div id="hotbar" class="hotbar"></div>
+    <div id="hint" class="hint">WASD move &middot; SPACE jump &middot; mouse look &middot; L-click break &middot; R-click place &middot; 1-7 blocks &middot; ESC frees the mouse</div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div class="panel" id="panel-title">
+      <h1>TIDEBOUND<span>ISLE</span></h1>
+      <p class="tag">A floating voxel island. A tide of void that eats its rim.</p>
+      <div class="how">
+        <div class="how-col">
+          <h3>MOVE</h3>
+          <ul>
+            <li><b>WASD</b> walk</li>
+            <li><b>SPACE</b> jump</li>
+            <li><b>MOUSE</b> look</li>
+            <li><b>LEFT CLICK</b> break a block</li>
+            <li><b>RIGHT CLICK</b> place a block</li>
+            <li><b>1-7</b> choose a block</li>
+          </ul>
+        </div>
+        <div class="how-col">
+          <h3>SURVIVE</h3>
+          <ul>
+            <li>Every 75s the <b>void tide</b> rises and the island's rim crumbles into the sky.</li>
+            <li>When it falls, <b>tideglass</b> sprouts on the rim and <b>sunstones</b> wash up on the sand.</li>
+            <li>Gather <b>8 sunstones</b> to escape the isle.</li>
+            <li>Three lives. The void takes one each fall.</li>
+          </ul>
+        </div>
+      </div>
+      <button id="start-btn" class="btn">STEP ASHORE</button>
+      <p class="foot">Built for make.fun &middot; everything here is procedurally grown</p>
+    </div>
+
+    <div class="panel hidden" id="panel-win">
+      <h2>THE ISLE RELEASES YOU</h2>
+      <p class="tag">Eight sunstones burn in your pack. The tide falls one last time, and the sky opens.</p>
+      <p class="big" id="win-stats">8 / 8 sunstones &middot; 3 lives left</p>
+      <button id="again-btn" class="btn">SAIL BACK</button>
+      <p class="foot">press R to start over</p>
+    </div>
+
+    <div class="panel hidden" id="panel-lose">
+      <h2 class="lose">THE VOID TAKES YOU</h2>
+      <p class="tag">Three falls into the tide. The island keeps your blocks, and drops the rest.</p>
+      <p class="big" id="lose-stats">0 / 8 sunstones</p>
+      <button id="retry-btn" class="btn">TRY AGAIN</button>
+      <p class="foot">press R to start over</p>
+    </div>
+  </div>
+</div>
+
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* Token Radar dashboard: one static page, no network, no framework. */
+:root {
+  --ink: #14181f;
+  --muted: #5b6470;
+  --line: #dfe3e8;
+  --panel: #ffffff;
+  --wash: #f4f6f8;
+  --accent: #0b5fff;
+  --accent-ink: #ffffff;
+  --good: #0a7a3d;
+  --bad: #b3261e;
+  --bar: #cfe0ff;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--wash); }
+body { margin: 0; line-height: 1.5; }
+a { color: var(--accent); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--panel); padding: 8px 12px; border: 1px solid var(--line); }
+.skip:focus { left: 8px; top: 8px; }
+.shell { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 6px 0 14px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.mark { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.brand-name { font-weight: 800; }
+.top-meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.lede { padding: 22px 0 8px; }
+.lede h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+.lede p { color: var(--muted); margin: 0; max-width: 720px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 4px; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.fact span { display: block; font-size: 12px; color: var(--muted); }
+.fact b { font-size: 20px; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; cursor: pointer; text-align: left; font: inherit; }
+.card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
+.card .rank { font-size: 12px; color: var(--muted); }
+.card b { display: block; font-size: 15px; margin: 2px 0; }
+.card .num { font-weight: 700; }
+.controls { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin: 18px 0 12px; }
+.field label, .field .sub { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.field input[type="search"], .field select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 220px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button, .toggle { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.tabs button[aria-pressed="true"], .toggle[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.count { margin-left: auto; color: var(--muted); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin: 12px 0; padding: 16px; }
+.panel h2 { margin: 0 0 6px; font-size: 19px; }
+.sub { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { text-align: left; padding-bottom: 8px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th button { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; cursor: pointer; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f0f5ff; }
+tbody tr[data-selected="true"] { background: #e6efff; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.name b { display: block; }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+.implied .bar { height: 6px; background: var(--wash); border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+.implied .bar i { display: block; height: 100%; background: var(--accent); }
+.status { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); border: 1px solid var(--line); }
+.model .formula { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+.peers { width: 100%; margin-top: 10px; }
+.peers td, .peers th { padding: 5px 8px; }
+.sandbox { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; }
+.sandbox label { font-size: 13px; color: var(--muted); display: block; }
+.sandbox input[type="range"] { width: 180px; }
+.detail { border: 1px solid var(--line); border-radius: 14px; padding: 0; max-width: 640px; width: calc(100% - 32px); }
+.detail-head { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px 0; }
+.detail-head h2 { margin: 4px 0 2px; font-size: 24px; }
+.close { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; height: fit-content; }
+.detail-section { padding: 12px 20px 18px; }
+.detail-section h3 { margin: 0 0 8px; }
+.equation { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.equation div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.steps { margin: 0; padding-left: 20px; }
+.steps li { margin-bottom: 10px; }
+.steps .cost { display: block; color: var(--muted); font-size: 13px; }
+.empty { text-align: center; padding: 24px; }
+.button { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+.button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (max-width: 720px) {
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .lede h1 { font-size: 24px; }
+  .equation { grid-template-columns: 1fr; }
+  .count { margin-left: 0; }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble Yard — physics sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>🏗️ TUMBLE YARD</h1>
+    <p class="tagline">A 2D physics sandbox — build it, break it, launch it.</p>
+  </div>
+  <div class="scorebox">
+    <div id="score">Score 0</div>
+    <div id="stars" class="stars">☆☆☆</div>
+  </div>
+</header>
+<nav id="toolbar" class="toolbar" aria-label="Build tools"></nav>
+<div class="underbar">
+  <span id="hint">Drag bodies to throw them</span>
+  <span class="spacer"></span>
+  <button id="btn-crates" class="action">📦 Release 3 crates</button>
+  <button id="btn-clear" class="action">🧹 Clear pieces</button>
+  <button id="btn-reset" class="action">↺ Reset yard</button>
+  <button id="btn-sound" class="action">🔊 Sound on</button>
+</div>
+<main class="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <aside class="panel">
+    <h2>Challenges</h2>
+    <ul id="challenges"></ul>
+    <p class="howto">
+      <b>How to play:</b> pick a tool, click the yard to build.
+      Grab the Hand to drag &amp; throw anything. Right-click deletes.
+      Topple the tower, sink a ball in the basket, and bridge the pit
+      so three crates roll across — each is worth a star and 100 points.
+    </p>
+    <div id="msg" class="msg"></div>
+  </aside>
+</main>
+<script src="vendor/matter.min.js"></script>
+<!-- game.js is the file://-safe bundle built from src/*.js (see bundle.sh). -->
+<script src="game.js"></script>
+</body>
+</html>
