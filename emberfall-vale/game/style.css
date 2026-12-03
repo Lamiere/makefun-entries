@@ -1,0 +1,5 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b0f14; }
+body { font-family: Georgia, 'Times New Roman', serif; }
+#wrap { max-width: 1280px; margin: 0 auto; padding: 0; }
+#game { display: block; width: 100%; height: auto; background: #1d2b1a; cursor: crosshair; }

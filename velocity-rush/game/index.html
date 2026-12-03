@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity Rush — 6 tracks · 4 cars · 3 modes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hud-box"><span id="hud-pos">P1/6</span><span id="hud-lap">LAP 1/3</span></div>
+    <div class="hud-box center"><span id="hud-track">Sunset Asphalt · Quick Race</span><span id="hud-counts">6 tracks · 4 cars · 3 modes · 7 AI rivals</span></div>
+    <div class="hud-box right"><span id="hud-time">00:00.000</span><span id="hud-best">BEST --:--.---</span></div>
+  </div>
+  <div class="hud-bottom">
+    <canvas id="minimap" width="180" height="135"></canvas>
+    <div class="speed-box">
+      <span id="hud-speed">0</span><span class="unit">km/h</span>
+      <div class="nitro-bar"><div id="hud-nitro-fill"></div></div>
+      <span class="nitro-label">NITRO — SPACE</span>
+    </div>
+  </div>
+</div>
+
+<div id="banner" class="hidden">3</div>
+<div id="toast" class="hidden"></div>
+
+<div id="screen-menu" class="screen">
+  <div class="menu-inner">
+    <h1>VELOCITY RUSH</h1>
+    <p class="tagline">6 tracks · 4 cars · 3 modes · 7 AI rivals · nitro, oil slicks, boost pads</p>
+    <div class="menu-modes">
+      <button class="mode-btn primary" data-action="quick">Quick Race</button>
+      <button class="mode-btn" data-action="champ">Championship</button>
+      <button class="mode-btn" data-action="trial">Time Trial</button>
+    </div>
+    <div class="menu-cols">
+      <div class="menu-col">
+        <h2>Choose a track</h2>
+        <div id="track-list"></div>
+      </div>
+      <div class="menu-col">
+        <h2>Choose your car</h2>
+        <div id="car-list"></div>
+        <h2>Upgrades — <span id="coins">0</span> coins</h2>
+        <div id="upgrade-list"></div>
+      </div>
+      <div class="menu-col">
+        <h2>Best times</h2>
+        <div id="best-times"></div>
+        <h2>Achievements</h2>
+        <div id="ach-list"></div>
+      </div>
+    </div>
+    <p class="controls">Drive: Arrow keys or WASD · Nitro: Space · Brake: Down/S · Pause: P · Mute: M</p>
+    <button id="mute-btn" class="small-btn" data-action="mute">Sound: ON</button>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="panel">
+    <h1>Paused</h1>
+    <p>Take a breath. The pack waits for no one.</p>
+    <button class="mode-btn primary" data-action="resume">Resume</button>
+    <button class="mode-btn" data-action="menu">Quit to menu</button>
+  </div>
+</div>
+
+<div id="screen-finish" class="screen hidden">
+  <div class="panel wide">
+    <h1 id="finish-title">YOU WIN!</h1>
+    <p id="finish-sub"></p>
+    <div id="finish-results"></div>
+    <div id="champ-table" class="hidden"></div>
+    <div class="finish-btns">
+      <button id="btn-next-champ" class="mode-btn primary hidden" data-action="next-champ">Next race</button>
+      <button class="mode-btn" data-action="retry">Race again</button>
+      <button class="mode-btn" data-action="menu">Menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-race" class="screen hidden"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

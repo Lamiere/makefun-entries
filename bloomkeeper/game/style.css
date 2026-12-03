@@ -1,0 +1,41 @@
+/* Bloomkeeper — page chrome around the canvas. The game itself is drawn
+   on the canvas; this only centres it on a deep-green page. */
+:root {
+  --page-bg: #1d3a24;
+  --panel: #fdf6e3;
+  --ink: #2b2118;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+}
+
+canvas#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  max-width: 100vw;
+  max-height: 100vh;
+  background: #4c8a3f;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+::selection {
+  background: #d9a441;
+  color: #2b2118;
+}

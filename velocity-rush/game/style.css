@@ -1,0 +1,90 @@
+/* style.css — one job: the Velocity Rush look. Dark asphalt theme, one
+   anchor hue (racing yellow #ffd23e), system-ui type, no gradients. */
+:root {
+  --bg: #14161c;
+  --panel: #1e212b;
+  --panel2: #262a36;
+  --text: #f2f3f5;
+  --muted: #9aa3b2;
+  --accent: #ffd23e;
+  --accent-ink: #14161c;
+  --line: #343947;
+  --good: #2ea85c;
+  --danger: #e33f2e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); }
+.hidden { display: none !important; }
+
+#game { display: block; width: 1280px; height: 800px; margin: 0 auto; background: #3f7a3a; }
+
+/* HUD */
+#hud { position: absolute; top: 0; left: 50%; width: 1280px; height: 800px; margin-left: -640px; pointer-events: none; }
+.hud-top { display: flex; justify-content: space-between; padding: 12px 16px; gap: 12px; }
+.hud-box { background: rgba(10, 12, 18, 0.78); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; display: flex; flex-direction: column; gap: 2px; }
+.hud-box.center { align-items: center; text-align: center; }
+.hud-box.right { align-items: flex-end; }
+#hud-pos { font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1; }
+#hud-lap { font-size: 15px; font-weight: 700; }
+#hud-time { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+#hud-best, #hud-track, #hud-counts { font-size: 12px; color: var(--muted); }
+#hud-track { color: var(--text); font-weight: 700; font-size: 13px; }
+.hud-bottom { position: absolute; bottom: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+#minimap { border: 1px solid var(--line); border-radius: 8px; background: rgba(10, 12, 18, 0.6); }
+.speed-box { background: rgba(10, 12, 18, 0.78); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; text-align: right; min-width: 170px; }
+#hud-speed { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.unit { font-size: 14px; color: var(--muted); margin-left: 4px; }
+.nitro-bar { height: 10px; background: #333; border-radius: 5px; margin-top: 6px; overflow: hidden; }
+#hud-nitro-fill { height: 100%; width: 100%; background: #22d3ee; border-radius: 5px; }
+#hud-nitro-fill.active { background: var(--accent); }
+.nitro-label { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* Banner + toast */
+#banner { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); font-size: 110px; font-weight: 900; color: var(--accent); text-shadow: 0 4px 0 rgba(0,0,0,0.5); }
+#toast { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 10px 18px; border-radius: 8px; }
+
+/* Screens */
+.screen { position: absolute; top: 0; left: 50%; width: 1280px; height: 800px; margin-left: -640px; overflow-y: auto; background: rgba(16, 18, 24, 0.88); }
+/* The race screen is an empty layer: it must never dim the track. */
+#screen-race { background: transparent; pointer-events: none; overflow: hidden; }
+.menu-inner { padding: 16px 40px 12px; }
+h1 { font-size: 40px; font-weight: 900; margin: 0; letter-spacing: 0.02em; color: var(--accent); }
+h2 { font-size: 15px; margin: 12px 0 6px; color: var(--text); }
+.tagline { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+.menu-modes { display: flex; gap: 10px; margin-bottom: 8px; }
+.mode-btn { font: inherit; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
+.mode-btn:hover { border-color: var(--accent); }
+.mode-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.mode-btn:disabled { opacity: 0.45; cursor: default; }
+.menu-cols { display: flex; gap: 24px; }
+.menu-col { flex: 1; min-width: 0; }
+.track-card, .car-card { display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left; font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; margin-bottom: 5px; cursor: pointer; }
+.track-card:hover, .car-card:hover { border-color: var(--accent); }
+.track-card.sel, .car-card.sel { border-color: var(--accent); background: #2c2f12; }
+.track-card b, .car-card b { font-size: 14px; }
+.track-card span, .car-card span { font-size: 12px; color: var(--muted); }
+.muted { color: var(--muted); }
+.swatch { width: 22px; height: 14px; border-radius: 3px; display: inline-block; }
+.up-row { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin-bottom: 5px; font-size: 13px; }
+.up-row b { flex: 1; }
+.up-row button { font: inherit; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.up-row button:disabled { opacity: 0.4; cursor: default; }
+.best-row, .ach { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 4px 2px; border-bottom: 1px solid var(--line); }
+.ach { flex-direction: column; gap: 0; }
+.ach span { color: var(--muted); font-size: 12px; }
+.ach.got b { color: var(--accent); }
+.controls { color: var(--muted); font-size: 13px; margin: 10px 0 8px; }
+.small-btn { font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; max-width: 640px; margin: 120px auto; padding: 32px 36px; text-align: center; }
+.panel.wide { max-width: 760px; margin: 60px auto; }
+.panel h1 { font-size: 44px; }
+.panel p { color: var(--muted); }
+.result-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left; }
+.result-row.me { background: #2c2f12; border-radius: 6px; }
+.result-row .pos { width: 34px; font-weight: 800; color: var(--accent); }
+.result-row .dot { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.result-row b:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+#champ-table h3 { text-align: left; margin: 20px 0 6px; font-size: 15px; }
+.finish-btns { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }

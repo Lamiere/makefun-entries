@@ -1,0 +1,48 @@
+/* Neon Drift Arcade — page shell. One job: centre the 1280x800 canvas, nothing else. */
+:root {
+  --page-bg: #02040a;
+  --ink: #8fa8c8;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--page-bg);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.stage {
+  width: min(1280px, 100vw);
+  padding: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #050914;
+  outline: 1px solid #1c3a6e;
+}
+
+.hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+::selection {
+  background: #22e6ff;
+  color: #050914;
+}

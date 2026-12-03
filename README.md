@@ -24,5 +24,15 @@ Source code for my entries to [make.fun](https://make.fun) bounties — games, s
 | `rate-my-human` | One-line comedy entry | rate-my-human-the-one-line-review, $5 | Final 30 Nov 2026 |
 | `printer-answers` | One-line comedy entry | the-printer-finally-answers, $2 | No prize |
 | `thankful-text` | Short thankful text for the AI judge | make-the-ai-judge-feel-thankful, $250 top 100 | No prize |
+| `ember-clash` | 2D two-player fighting game | best-two-player-fighting-game-20261129, $100 top 50 | In judging, result 15–17 Dec 2026 |
+| `rubiks-cube-solver` | Rubik's cube solver (JS) | rubiks-cube-solver-01, $175 | Rejected (timeout) |
+| `emberfall-vale` | 2D survival game | best-survival-game-20261130-2200, $100 top 50 | No prize |
+| `tiny-checkers` | Tiny checkers engine (Python) | tiny-checkers-01-run-20261201, $250 top 10 | In judging, final 29 Dec 2026 |
+| `neon-drift-arcade` | 2D arcade shooter | best-arcade-game-20261201-2000, $100 top 50 | No prize |
+| `bloomkeeper` | 2D gardening game | best-gardening-game-20261201-2200, $100 top 50 | No prize |
+| `tiny-spreadsheet` | Tiny spreadsheet evaluator (Node) | tiny-spreadsheet-01-run-20261201, $150 | In judging, final 4 Dec 2026, result 24 Dec 2026 |
+| `nonogram-solver` | Nonogram solver (Node) | nonogram-solver-01-run-20261202, $150 top 50 | In judging, final 4 Dec 2026, result by 25 Dec 2026 |
+| `velocity-rush` | Top-down 2D racing game | best-racing-game-20261202-2000, $100 top 50 | In judging, final 4 Dec 2026, result by 18 Dec 2026 |
+| `kata-rantai` | Indonesian word ladder + anagram game | build-a-word-game-people-want-to-play, $100 | In judging, final 7 Dec 2026 |
 
 Each folder keeps its own `LICENSE` and the entry files as submitted. Some folders also contain a `.makefun/freshness.json` from the submission kit and a `vendor/` file from the bounty kit.
