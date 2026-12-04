@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Word Chain — Link Words, Climb the Chain</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+<header><h1>⛓️ WORD CHAIN</h1><p class="tag">Change one letter. Climb the chain. Reach the target.</p></header>
+<div id="hud">
+<span>⭐ Score <b id="score">0</b></span><span>🔥 Streak <b id="streak">0</b></span>
+<span>🎯 Level <b id="level">1/60</b></span><span>⏱️ <b id="timer">—</b></span>
+<span>🏆 Best <b id="best">0</b></span>
+</div>
+<div id="modes">
+<button data-mode="classic">Classic</button><button data-mode="timed">Timed 60s</button>
+<button data-mode="daily">Daily Word</button><button id="howBtn">📖 How to Play</button>
+</div>
+<main id="screen"></main>
+<div id="msg"></div>
+<div id="ach"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body></html>

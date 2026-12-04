@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#1d2b1f;color:#f2ead8}
+#app{max-width:900px;margin:0 auto;padding:14px}
+header{text-align:center}h1{font-size:42px;margin:6px 0;color:#ffd94d;letter-spacing:2px}
+.tag{color:#bcd6a8;margin:0 0 10px}
+#hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#2c4429;border:2px solid #ffd94d;border-radius:10px;padding:8px}
+#hud span{background:#1d2b1f;padding:6px 12px;border-radius:8px;font-size:15px}
+#modes{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+button{background:#ffd94d;color:#1d2b1f;border:0;border-radius:8px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{background:#ffe98a}button.on{background:#7ec850;color:#fff}
+#screen{background:#f7f1dd;color:#22301f;border-radius:14px;padding:18px;min-height:340px}
+h2{margin:4px 0 8px}.rule{background:#e8f3d8;border-left:5px solid #7ec850;padding:8px 12px;border-radius:6px;margin:8px 0}
+.chain{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.word{background:#22301f;color:#ffd94d;font-size:26px;font-weight:700;padding:8px 14px;border-radius:8px;letter-spacing:3px}
+.word.cur{background:#7ec850;color:#fff}.word.tgt{background:#c0392b;color:#fff}
+input{font-size:22px;padding:10px;text-transform:uppercase;letter-spacing:3px;width:260px;border:3px solid #7ec850;border-radius:8px;text-align:center}
+.row{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+#msg{text-align:center;font-size:18px;font-weight:700;min-height:26px;margin:8px}
+#msg.good{color:#7ec850}#msg.bad{color:#ff7b6b}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.letters span{background:#22301f;color:#fff;font-size:30px;width:52px;height:52px;line-height:52px;text-align:center;border-radius:10px}
+.how{font-size:16px;line-height:1.5}.how b{color:#2c5e1f}
+#ach{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+#ach span{background:#2c4429;border:1px solid #ffd94d;border-radius:14px;padding:4px 10px;font-size:12px}
+#ach span.lock{opacity:.45}
+.progress{height:12px;background:#d8cfb2;border-radius:6px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:#7ec850}
+.small{font-size:14px;color:#5a6b4a}
