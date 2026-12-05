@@ -35,5 +35,6 @@ Source code for my entries to [make.fun](https://make.fun) bounties — games, s
 | `velocity-rush` | Top-down 2D racing game | best-racing-game-20261202-2000, $100 top 50 | In judging, final 4 Dec 2026, result by 18 Dec 2026 |
 | `kata-rantai` | Indonesian word ladder + anagram game | build-a-word-game-people-want-to-play, $100 | In judging, final 7 Dec 2026 |
 | `word-chain` | English word ladder + anagram game (60 levels, 1,110 words) | build-a-word-game-people-want-to-play, $100 | In judging, final 7 Dec 2026 |
+| `stellar-drift` | Space exploration game (24 planets, 12 star systems, 15 missions, slingshot hook) | best-space-exploration-game-20261204-1200, $175 top 50 | In judging, final 7 Dec 2026 |
 
 Each folder keeps its own `LICENSE` and the entry files as submitted. Some folders also contain a `.makefun/freshness.json` from the submission kit and a `vendor/` file from the bounty kit.

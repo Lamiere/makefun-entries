@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STELLAR DRIFT — Space Exploration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>STELLAR DRIFT</h1>
+      <p id="counts">24 planets · 12 star systems · 15 missions · 8 resources · 10 ship upgrades</p>
+    </div>
+    <div id="vitals">
+      <div class="vital"><span class="v-label">FUEL</span><span class="v-value" id="hud-fuel">100</span><div class="v-bar"><i id="bar-fuel"></i></div></div>
+      <div class="vital"><span class="v-label">HULL</span><span class="v-value" id="hud-hull">100</span><div class="v-bar"><i id="bar-hull"></i></div></div>
+      <div class="vital"><span class="v-label">OXYGEN</span><span class="v-value" id="hud-oxygen">100</span><div class="v-bar"><i id="bar-oxygen"></i></div></div>
+      <div class="vital"><span class="v-label">CREW</span><span class="v-value" id="hud-crew">6</span><div class="v-bar"><i id="bar-crew"></i></div></div>
+      <div class="vital"><span class="v-label">CREDITS</span><span class="v-value" id="hud-credits">500</span><div class="v-bar"><i id="bar-credits"></i></div></div>
+    </div>
+    <div id="status">
+      <span id="mode-label">STORY</span>
+      <span id="leg-label">LEG 1 / 7</span>
+      <span id="time-label">T+00:00</span>
+      <span id="discovered-count">0 / 24 found</span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="banner" aria-live="polite"></div>
+      <div id="map-hint">M — toggle map · E — scan / dock · Space — brake · Click — set course</div>
+    </section>
+
+    <aside id="panel">
+      <section id="minimap-wrap">
+        <h2>Star Chart</h2>
+        <canvas id="minimap" width="300" height="170"></canvas>
+        <p id="system-label">System: —</p>
+      </section>
+
+      <section id="log-wrap">
+        <h2>Discovery Log</h2>
+        <ul id="log-list"></ul>
+      </section>
+
+      <section id="missions-wrap">
+        <h2>Missions <span id="missions-count">0 / 15</span></h2>
+        <ul id="missions-list"></ul>
+      </section>
+
+      <section id="feats-wrap">
+        <h2>Feats &amp; Medals</h2>
+        <p id="feats-count">0 feats · 0 medals</p>
+        <ul id="feats-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="help">
+    <span>Thrust W / ↑ · Steer A D / ← → · Brake Space · Scan / Dock E · Map M · U — buy upgrade · Click a planet to slingshot past it: closer pass, more fuel, more hull risk.</span>
+    <button id="next-leg" type="button">Next leg →</button>
+  </footer>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="overlay-card">
+    <h1>STELLAR DRIFT</h1>
+    <p class="tagline">Slingshot past planets to steal their speed. Chart 24 worlds across 12 star systems — and make it home.</p>
+    <h2>Choose a mode</h2>
+    <div id="mode-buttons" class="choice-row">
+      <button type="button" data-mode="story" class="choice selected">Story<span>7 legs, boss, homecoming</span></button>
+      <button type="button" data-mode="free" class="choice">Free Explore<span>No clock, no boss</span></button>
+      <button type="button" data-mode="daily" class="choice">Daily Run<span>Seeded by today&rsquo;s date</span></button>
+    </div>
+    <h2>Choose a ship</h2>
+    <div id="ship-buttons" class="choice-row"></div>
+    <button id="start-btn" type="button" class="primary">Launch</button>
+    <p class="fine">24 planets · 12 star systems · 15 missions · 8 resources · 10 upgrades · 20 feats</p>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="end-title">Mission complete</h1>
+    <p id="end-text"></p>
+    <p id="end-stats"></p>
+    <button id="restart-btn" type="button" class="primary">Fly again</button>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
