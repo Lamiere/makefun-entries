@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Malam — Labirin Lentera</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #17100b;
+    color: #f3e5cf;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    overflow: hidden;
+    padding: 10px 14px;
+  }
+  header {
+    display: flex; align-items: baseline; gap: 18px;
+    border-bottom: 2px solid #4a2f1c;
+    padding-bottom: 6px; margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px; letter-spacing: 3px; color: #ffb347;
+    text-shadow: 0 0 18px rgba(255,179,71,.45), 0 2px 0 #5a2d10;
+    white-space: nowrap;
+  }
+  header .sub { font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #e8cfa3; white-space: nowrap; }
+  header .counts {
+    margin-left: auto; font-size: 14px; font-weight: 700; color: #ffd98a;
+    background: #2a1a0e; border: 1px solid #6b4423; border-radius: 999px;
+    padding: 5px 14px; white-space: nowrap;
+  }
+  main { display: flex; gap: 14px; align-items: flex-start; }
+  .stage {
+    background: #20140a; border: 2px solid #6b4423; border-radius: 10px;
+    padding: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 2px #120b06;
+  }
+  canvas#game { display: block; background: #17100b; border-radius: 6px; cursor: pointer; }
+  .under {
+    display: flex; justify-content: space-between; gap: 16px;
+    margin-top: 8px; font-size: 13px; color: #d9bd8f;
+  }
+  .under .legend { display: flex; gap: 12px; flex-wrap: wrap; }
+  .under .legend span { white-space: nowrap; }
+  .under .legend b { color: #ffb347; }
+  .under .controls { white-space: nowrap; color: #bfa27c; }
+  aside { width: 340px; flex: 0 0 340px; display: flex; flex-direction: column; gap: 7px; }
+  .panel {
+    background: #241609; border: 1px solid #6b4423; border-radius: 10px;
+    padding: 8px 12px; box-shadow: inset 0 1px 0 rgba(255,217,138,.12);
+  }
+  #hud-level {
+    font-family: Georgia, serif; font-size: 15px; line-height: 1.3; color: #ffd98a;
+    min-height: 39px;
+  }
+  .stats { display: flex; gap: 8px; margin-top: 8px; }
+  .stat {
+    flex: 1; background: #17100b; border: 1px solid #4a2f1c; border-radius: 8px;
+    padding: 6px 8px; text-align: center;
+  }
+  .stat .lab { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #bfa27c; }
+  .stat .val { font-size: 19px; font-weight: 800; color: #fff3d9; font-variant-numeric: tabular-nums; }
+  .oilrow { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+  .oilrow .lab { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #ffb347; }
+  .oil-track {
+    flex: 1; height: 16px; background: #0e0805; border: 1px solid #6b4423;
+    border-radius: 999px; overflow: hidden;
+  }
+  #hud-oil-bar {
+    height: 100%; width: 100%;
+    background: repeating-linear-gradient(45deg, #ffb347 0 10px, #ff9d2e 10px 20px);
+    border-radius: 999px; transition: width .15s linear;
+  }
+  #hud-oil-num { font-size: 14px; font-weight: 800; color: #ffd98a; min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+  .maplab { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #bfa27c; margin-bottom: 5px; text-transform: uppercase; }
+  canvas#minimap { display: block; background: #120b06; border: 1px solid #4a2f1c; border-radius: 8px; }
+  #hud-tools { display: flex; flex-direction: column; gap: 5px; }
+  #hud-tools .tool {
+    display: flex; align-items: center; gap: 9px;
+    background: #17100b; border: 1px solid #4a2f1c; border-radius: 8px;
+    padding: 4px 10px; font-size: 14px;
+  }
+  #hud-tools .tool .k {
+    background: #6b4423; color: #fff3d9; font-weight: 800; border-radius: 5px;
+    width: 22px; height: 22px; line-height: 22px; text-align: center; font-size: 13px; flex: 0 0 22px;
+  }
+  #hud-tools .tool .nm { flex: 1; font-weight: 600; }
+  #hud-tools .tool .ch { font-weight: 800; color: #ffb347; font-variant-numeric: tabular-nums; }
+  #hud-tools .tool.empty { opacity: .38; }
+  #hud-tools .tool.empty .ch { color: #bfa27c; }
+  #hud-msg {
+    min-height: 26px; font-family: Georgia, serif; font-style: italic;
+    font-size: 15px; color: #ffe9bd; display: flex; align-items: center;
+  }
+  .btnrow { display: flex; gap: 8px; }
+  button {
+    font-family: inherit; cursor: pointer; border-radius: 8px;
+    border: 1px solid #8a5a2b; background: #3a2110; color: #ffd98a;
+    font-weight: 700; padding: 8px 10px; font-size: 14px;
+  }
+  button:hover { background: #4d2c15; color: #fff3d9; }
+  button:active { transform: translateY(1px); }
+  .btnrow button { flex: 1; }
+  .levlab { font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #bfa27c; margin-bottom: 6px; }
+  #levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .levpanel { margin-top: 8px; }
+  #levels button { padding: 4px 3px; font-size: 12px; line-height: 1.25; background: #17100b; border-color: #4a2f1c; color: #e8cfa3; }
+  #levels button:hover { background: #2a1a0e; }
+  #levels button.active { background: #7a3b12; border-color: #ffb347; color: #fff3d9; }
+  #levels button.done { border-color: #4d7a3a; color: #b7e39a; }
+  #overlay {
+    display: none; position: fixed; inset: 0; z-index: 20;
+    background: rgba(10,6,3,.72);
+    align-items: center; justify-content: center;
+  }
+  #overlay .card {
+    background: linear-gradient(180deg, #3a2110, #241609);
+    border: 3px solid #ffb347; border-radius: 16px;
+    padding: 34px 48px; text-align: center; max-width: 560px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 42px rgba(255,179,71,.25);
+  }
+  #overlay .medal { font-size: 76px; line-height: 1.1; }
+  #overlay h2 { font-family: Georgia, serif; font-size: 34px; color: #ffb347; margin: 8px 0; }
+  #overlay p { font-size: 16px; line-height: 1.55; color: #f3e5cf; }
+  #overlay .big { font-size: 22px; font-weight: 800; color: #ffd98a; }
+  /* Awning stripe + string of paper lanterns under the header */
+  .awning {
+    height: 14px; margin: -4px 0 10px; border-radius: 0 0 8px 8px;
+    background: repeating-linear-gradient(90deg, #a63a2a 0 34px, #f3e5cf 34px 68px, #1f5f56 68px 102px, #f3e5cf 102px 136px);
+    box-shadow: 0 4px 10px rgba(0,0,0,.5);
+    position: relative;
+  }
+  .awning::after {
+    content: "● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●";
+    position: absolute; left: 6px; right: 6px; top: 12px;
+    font-size: 11px; letter-spacing: 9px; color: #ffb347;
+    text-shadow: 0 0 9px rgba(255,179,71,.9); white-space: nowrap; overflow: hidden;
+  }
+  button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PASAR MALAM</h1>
+  <div class="sub">Labirin lentera — keluar sebelum minyak habis</div>
+  <div class="counts">12 labirin · 3 distrik · 5 alat · 6 jenis lapak</div>
+</header>
+<div class="awning"></div>
+<main>
+  <section>
+    <div class="stage"><canvas id="game" width="860" height="548"></canvas></div>
+    <div class="under">
+      <div class="legend">
+        <span><b>🛢</b> Minyak</span>
+        <span><b>●</b> Koin</span>
+        <span><b>⚿</b> Kunci</span>
+        <span><b>⛩</b> Gerbang</span>
+        <span><b>☕</b> Warung Kopi</span>
+        <span><b>◷</b> Tukang Jam</span>
+      </div>
+      <div class="controls">WASD · klik jalan · Shift lari · 1–5 alat · M peta · R ulang</div>
+    </div>
+    <div class="panel levpanel">
+      <div class="levlab">Pilih labirin — jalur terpendek terverifikasi BFS</div>
+      <div id="levels"></div>
+    </div>
+  </section>
+  <aside>
+    <div class="panel">
+      <div id="hud-level">Memuat labirin…</div>
+      <div class="stats">
+        <div class="stat"><div class="lab">Waktu</div><div class="val" id="hud-time">0:00.0</div></div>
+        <div class="stat"><div class="lab">Langkah</div><div class="val" id="hud-steps">0</div></div>
+        <div class="stat"><div class="lab">Koin</div><div class="val" id="hud-coins">0/0</div></div>
+      </div>
+      <div class="oilrow">
+        <div class="lab">MINYAK</div>
+        <div class="oil-track"><div id="hud-oil-bar"></div></div>
+        <div id="hud-oil-num">—</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="maplab">Peta gang (M)</div>
+      <canvas id="minimap" width="320" height="188"></canvas>
+    </div>
+    <div class="panel">
+      <div id="hud-tools"></div>
+      <div id="hud-msg"></div>
+      <div class="btnrow">
+        <button id="btn-restart" type="button">Ulang (R)</button>
+        <button id="btn-map" type="button">Peta (M)</button>
+        <button id="btn-sound" type="button">Suara: nyala</button>
+      </div>
+    </div>
+  </aside>
+</main>
+<div id="overlay"></div>
+<script src="js/config.js"></script>
+<script src="js/maze.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/player.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/run.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/render.js"></script>
+<script src="js/minimap.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
