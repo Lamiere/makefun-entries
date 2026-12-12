@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercusuar Terakhir II — Lighthouse Deckbuilder</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #07161e;
+    color: #9fc4ba;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .frame {
+    width: min(1280px, 100%);
+    border: 3px solid #1d4250;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+    background: #0b1d24;
+    line-height: 0;
+  }
+  canvas#game {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 900;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .controls {
+    margin: 10px 0 0;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .controls b { color: #ffd94d; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <canvas id="game" width="1280" height="900"
+      aria-label="Mercusuar Terakhir II, a lighthouse roguelike deckbuilder"></canvas>
+  </div>
+  <p class="controls">
+    <b>1–5</b> play card &nbsp;·&nbsp; <b>E</b> end turn &nbsp;·&nbsp;
+    <b>M</b> map &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp;
+    click an enemy to target it &nbsp;·&nbsp; keep <b>Light ≥ 3</b> to reveal next intent
+  </p>
+  <script src="js/config.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/run.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/cards-ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
