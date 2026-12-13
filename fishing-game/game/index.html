@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04141a">
+<meta name="description" content="Bagan Terakhir — mancing malam dari bagan bambu: 120 spesies, 48 umpan, 24 spot, satu malam sebelum fajar.">
+<title>Bagan Terakhir — mancing malam di bagan bambu</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #04141a;
+    overflow: hidden;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(120% 90% at 50% 30%, #0a2a33 0%, #04141a 62%, #020b0f 100%);
+  }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 1280 / 900));
+    height: auto;
+    aspect-ratio: 1280 / 900;
+    background: #06222b;
+    box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 190, 110, 0.14);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="900" aria-label="Bagan Terakhir — game mancing malam"></canvas>
+<script src="js/config.js"></script>
+<script src="js/species.js"></script>
+<script src="js/spots.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/fight.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/run.js"></script>
+<script src="js/water.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/log-ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
