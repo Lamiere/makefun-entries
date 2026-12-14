@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Barisan Bambu — turn-based tactics di terasering sawah: 144 unit forms, 96 misi, 96 skill. Barisan yang rapat berbagi perisai.">
+<title>Barisan Bambu — Terrace Tactics</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0b1a13;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #wrap { line-height: 0; box-shadow: 0 0 0 2px #2e4a38, 0 18px 60px rgba(0,0,0,.55); }
+  canvas { width: min(100vw, calc(100vh * 1280 / 900)); height: auto; display: block; background: #10231c; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="900"></canvas></div>
+<script src="js/config.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/units.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/run.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/board.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
