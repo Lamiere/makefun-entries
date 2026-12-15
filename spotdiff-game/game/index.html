@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dua Pasar: a twin-market spot-the-difference game. 96 scenes, 1,152 differences, 12 kinds. Heal the crack before the lamp oil runs out.">
+<title>Dua Pasar — twin-market spot-the-difference</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: hsl(27, 42%, 8%);
+    color: hsl(42, 72%, 88%);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 10px 18px;
+    box-sizing: border-box;
+  }
+  canvas#game {
+    width: min(1280px, 100%);
+    height: auto;
+    aspect-ratio: 1280 / 900;
+    display: block;
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    cursor: crosshair;
+    touch-action: manipulation;
+    background: hsl(27, 42%, 11%);
+  }
+  p.foot {
+    margin: 0;
+    font-size: 14px;
+    color: hsl(38, 34%, 66%);
+    text-align: center;
+    max-width: 900px;
+  }
+  p.foot strong { color: hsl(44, 92%, 62%); }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="900" aria-label="Dua Pasar game canvas"></canvas>
+<p class="foot"><strong>Dua Pasar</strong> — find 12 differences in each of 96 twin markets
+(1,152 in all). Every find pulls the panels together and heals the crack;
+a wrong click widens it and one difference moves. Mind the lamp oil.</p>
+<script src="js/config.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/diffs.js"></script>
+<script src="js/hunt.js"></script>
+<script src="js/run.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
