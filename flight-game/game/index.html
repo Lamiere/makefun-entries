@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pos Udara Terakhir — pesawat pos antar pulau</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #14201c;
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  #game { display: block; position: fixed; inset: 0; }
+  .touch { display: none; }
+  @media (pointer: coarse) {
+    .touch {
+      display: flex; position: fixed; z-index: 5;
+      align-items: center; justify-content: center;
+      width: 62px; height: 62px; border-radius: 50%;
+      background: rgba(26, 38, 34, 0.55);
+      border: 2px solid rgba(201, 162, 39, 0.75);
+      color: #f4ecd8; font-size: 24px; font-family: Georgia, serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .touch:active { background: rgba(228, 87, 46, 0.65); }
+    #btn-up    { left: 96px;  bottom: 196px; }
+    #btn-down  { left: 96px;  bottom: 62px; }
+    #btn-left  { left: 22px;  bottom: 129px; }
+    #btn-right { left: 170px; bottom: 129px; }
+    #btn-throttle-up   { right: 22px;  bottom: 196px; font-size: 15px; }
+    #btn-throttle-down { right: 22px;  bottom: 62px;  font-size: 15px; }
+    #btn-brake   { right: 100px; bottom: 129px; font-size: 14px; }
+    #btn-pause   { right: 22px;  top: 64px; width: 48px; height: 48px; font-size: 17px; }
+    #btn-confirm { right: 22px;  top: 124px; width: 48px; height: 48px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<button class="touch" id="btn-up" aria-label="Hidung naik">▲</button>
+<button class="touch" id="btn-down" aria-label="Hidung turun">▼</button>
+<button class="touch" id="btn-left" aria-label="Belok kiri">◀</button>
+<button class="touch" id="btn-right" aria-label="Belok kanan">▶</button>
+<button class="touch" id="btn-throttle-up" aria-label="Throttle naik">gas+</button>
+<button class="touch" id="btn-throttle-down" aria-label="Throttle turun">gas−</button>
+<button class="touch" id="btn-brake" aria-label="Rem udara">rem</button>
+<button class="touch" id="btn-pause" aria-label="Jeda">❚❚</button>
+<button class="touch" id="btn-confirm" aria-label="Pilih">✓</button>
+
+<script src="js/config.js"></script>
+<script src="js/world.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/sortie.js"></script>
+<script src="js/run.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
