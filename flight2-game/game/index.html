@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Punggung Angin — pesawat pos pegunungan</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #1c2a26;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  #game { display: block; width: 100vw; height: 100vh; }
+  .touch { display: none; }
+  @media (pointer: coarse) {
+    .touch {
+      display: flex; position: fixed; z-index: 10;
+      gap: 10px;
+    }
+    .touch button {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2px solid rgba(243,234,214,0.45);
+      background: rgba(24,30,28,0.55);
+      color: #f3ead6; font-size: 24px; line-height: 1;
+      touch-action: none;
+    }
+    .touch button:active { background: rgba(200,85,46,0.7); }
+    #touch-left { left: 14px; bottom: 196px; }
+    #touch-right { right: 14px; bottom: 196px; flex-direction: column; }
+    #touch-pitch { right: 92px; bottom: 196px; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div class="touch" id="touch-left">
+  <button data-touch="roll-left" aria-label="Belok kiri">&#9664;</button>
+  <button data-touch="roll-right" aria-label="Belok kanan">&#9654;</button>
+</div>
+<div class="touch" id="touch-pitch">
+  <button data-touch="pitch-up" aria-label="Hidung naik">&#9650;</button>
+  <button data-touch="pitch-down" aria-label="Hidung turun">&#9660;</button>
+</div>
+<div class="touch" id="touch-right">
+  <button data-touch="throttle-up" aria-label="Throttle naik">+</button>
+  <button data-touch="throttle-down" aria-label="Throttle turun">&minus;</button>
+  <button data-touch="brake" aria-label="Rem udara">&#9632;</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/world.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/sortie.js"></script>
+<script src="js/run.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
