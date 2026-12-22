@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Roda Copot — kart pasar malam, miring itu cepat</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Tiap tabrakan melonggarkan roda — kart miring, setir menarik, tapi tikungan searah miringnya lebih cepat. 24 trek, 16 kart, 12 piala, 36 item, 96 balapan.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0a120d;
+    overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  #wrap {
+    position: relative;
+    width: min(100vw, calc(100vh * 1280 / 900));
+    aspect-ratio: 1280 / 900;
+  }
+  canvas {
+    display: block;
+    width: 100%; height: 100%;
+    background: #173d2c;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  noscript {
+    color: #f7ecd2; background: #12211a;
+    padding: 24px; font-size: 20px; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="900"
+    aria-label="Roda Copot: balapan kart pasar malam. Tiap tabrakan melonggarkan roda, kart miring dan lebih cepat di tikungan searah miringnya."></canvas>
+  <noscript>Roda Copot butuh JavaScript untuk balapan. Aktifkan JavaScript lalu muat ulang halaman ini.</noscript>
+</div>
+<script src="js/config.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/karts.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/race.js"></script>
+<script src="js/run.js"></script>
+<script src="js/track.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
